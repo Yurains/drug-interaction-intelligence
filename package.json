@@ -1,0 +1,1 @@
+{"name":"drug-interaction-intelligence","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node server.mjs","test":"node --test","check":"node --check public/app.js && node --check server.mjs"},"engines":{"node":">=20"}}

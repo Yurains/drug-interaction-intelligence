@@ -1,15 +1,358 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#193b31"><meta name="description" content="Drug Interaction Intelligence 藥物交互作用知識平台：中英藥物搜尋、交互作用知識圖譜與附來源的藥物解釋。"><title>Drug Interaction Intelligence｜藥物交互作用知識平台</title><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css"></head><body>
-<aside class="sidebar"><a class="brand" href="#overview"><span class="brand-mark">✳</span><span>drug<span class="brand-light">intelligence</span><small>藥物交互作用知識平台</small></span></a><div class="workspace-label">RESEARCH WORKSPACE</div><nav aria-label="主選單"><button class="nav active" data-view="overview"><span>◈</span> 知識總覽 <small>01</small></button><button class="nav" data-view="database"><span>▤</span> 藥物資料庫 <small>02</small></button><button class="nav" data-view="graph"><span>⌘</span> 交互作用圖譜 <small>03</small></button><button class="nav" data-view="assistant"><span>✧</span> 智慧解釋助手 <small>04</small></button></nav><div class="side-note"><span class="live-dot"></span> 知識，讓用藥更清晰<p>串連成分、適應症與交互作用，<br>探索每一段關係背後的證據。</p><span class="tiny">KNOWLEDGE GRAPH · NLP · RAG</span></div><button class="sources-button" id="sources-button">↗ 資料來源與使用說明</button><div class="sidebar-footer">教育研究原型 <span>v1.0</span></div></aside>
-<div class="app"><header><div><span class="breadcrumb">工作空間</span><span class="slash">/</span><span id="breadcrumb">知識總覽</span></div><div class="header-right"><span class="edition"><i></i> 本機知識庫</span><span class="avatar">DI</span></div></header>
-<main><section class="page-heading"><div><div class="eyebrow">DRUG INTERACTION INTELLIGENCE</div><h1 id="page-title">看見藥物之間的關係<span>。</span></h1><p id="page-subtitle">從一顆藥，理解完整的用藥脈絡。</p></div><button class="outline" id="export">↓ 匯出檢查結果</button></section>
-<div class="notice"><span>ⓘ</span><div>教育與研究用途。資料庫僅收錄部分範例，未收錄的組合不代表安全；請勿依此自行停藥或調整劑量。</div></div>
-<section id="view-overview" class="view"><div class="stats"><div class="stat"><span>收錄藥物 <span class="stat-icon">▤</span></span><strong id="drug-count">7<small>筆示範資料</small></strong><div>中英學名・成分・適應症</div></div><div class="stat"><span>交互作用關係 <span class="stat-icon">⌘</span></span><strong id="edge-count">6<small>組已收錄關係</small></strong><div>來源可追溯的知識圖譜</div></div><div class="stat"><span>標籤禁忌併用 <span class="stat-icon red">△</span></span><strong>1<small>組需特別留意</small></strong><div>依引用標籤整理，非完整分級</div></div><div class="stat"><span>資料查閱日期 <span class="stat-icon">◷</span></span><strong class="date-stat">2026.12.17</strong><div><span class="live-dot"></span> DailyMed 美國藥品標籤</div></div></div>
-<div class="workspace-grid"><section class="card checker"><div class="card-heading"><div><div class="eyebrow">INTERACTION CHECKER</div><h2>開始一份用藥檢查</h2></div><span class="number-label">01 / EXPLORE</span></div><p class="muted">加入兩種以上的藥物，探索已知交互作用。</p><label class="input-label" for="drug-search">搜尋藥物或成分</label><div class="searchbox"><span>⌕</span><input id="drug-search" autocomplete="off" placeholder="輸入藥名，例如 Warfarin、阿斯匹靈…"><kbd>/</kbd></div><div id="suggestions" class="suggestions" aria-live="polite"></div><div class="selected-label">已選藥物 <span id="selected-count"></span><button id="clear" class="text-button">清除全部</button></div><div id="selected" class="selected"></div><button class="primary" id="check">檢查交互作用 <span>↗</span></button><div id="results" class="results" aria-live="polite"></div><div class="checker-foot">檢查範圍：本機示範資料集 <span>不含劑量與個人病史</span></div></section>
-<section class="card graph-card"><div class="card-heading"><div><div class="eyebrow">CONNECTED KNOWLEDGE</div><h2>藥物關係，一目了然</h2></div><button class="icon-button" id="expand-graph" aria-label="展開知識圖譜">↗</button></div><div class="graph-toolbar"><span><i class="live-dot"></i> <span id="graph-scope">完整示範圖譜</span></span><button id="reset-graph" class="text-button">重設視圖 ↺</button></div><div id="graph" class="graph"></div><div class="legend"><span><i style="background:#b74146"></i> 標籤禁忌併用</span><span><i style="background:#bb7642"></i> 需專業評估</span><span><i style="background:#8c782d"></i> 需監測</span></div><div class="graph-foot">點選節點查看藥物・點選連線查看證據 <span>KNOWLEDGE GRAPH</span></div></section></div>
-<section class="card lower-card"><div><div class="eyebrow">EVIDENCE, MADE UNDERSTANDABLE</div><h2>讓專業資訊，更容易理解。</h2><p>用自然語言提問，從知識庫檢索相關證據，查閱有來源的解釋。</p></div><button id="ask-overview" class="outline">開啟智慧助手 <span>✧</span></button></section>
-</section>
-<section id="view-database" class="view" hidden><div class="card database-card"><div class="card-heading"><h2>藥物資料庫</h2><span class="pill">示範資料集</span></div><div class="database-filters"><div class="searchbox"><span>⌕</span><input id="database-search" aria-label="搜尋藥物資料庫" placeholder="藥名、成分或適應症，例如 糖尿病"></div><select id="category" aria-label="藥物分類"><option value="all">所有分類</option></select></div><div id="database-results"></div></div></section>
-<section id="view-graph" class="view" hidden><div class="card graph-explanation"><h2>從圖譜探索藥物關係</h2><p>點選任一節點查閱成分與適應症，點選線條查閱交互作用。孤立節點表示尚無收錄關係。</p><label>聚焦藥物 <select id="graph-filter"><option value="all">全部藥物</option></select></label></div><div id="graph-slot"></div></section>
-<section id="view-assistant" class="view" hidden><div class="assistant-layout"><div class="card assistant-card"><div class="card-heading"><div><div class="eyebrow">EVIDENCE ASSISTANT</div><h2>每個解釋，都有跡可循。</h2></div><span class="pill" id="ai-mode">本機證據檢索</span></div><p class="muted">辨識中英文藥名，檢索藥物與交互作用證據。可另接後端啟用生成式 AI。</p><div class="prompts"><button data-prompt="為什麼 Warfarin 和 Aspirin 不能隨意一起用？">Warfarin × Aspirin 為何要留意？ ↗</button><button data-prompt="Simvastatin 與 Clarithromycin 的交互作用">哪些組合屬於標籤禁忌併用？ ↗</button><button data-prompt="二甲雙胍的成分與適應症">二甲雙胍是什麼？ ↗</button></div><form id="ask-form"><label for="question" class="input-label">你的問題</label><textarea id="question" required maxlength="1000" placeholder="例如：Warfarin 與 Aspirin 併用有什麼風險？"></textarea><button class="primary" id="ask-submit">檢索並解釋 <span>✧</span></button></form><div id="answer" class="answer" aria-live="polite"></div></div><aside class="card method-card"><div class="eyebrow">HOW IT WORKS</div><h2>由問題走向證據</h2><ol><li><strong>NLP 藥名辨識</strong><p>比對學名、中文名稱及收錄別名。</p></li><li><strong>圖譜與文件檢索</strong><p>取出藥物節點、關係與引用標籤。</p></li><li><strong>附來源的解釋</strong><p>預設呈現檢索摘要；連接後端後，使用 RAG 生成解釋。</p></li></ol><details><summary>生成式 AI 連線設定</summary><label class="input-label" for="api-url">你的 AI 後端網址</label><input id="api-url" type="url" placeholder="https://your-backend/api/explain"><button class="outline" id="save-api">套用設定</button><p class="tiny">只填入你信任的後端。啟用後，問題會傳送至該服務；不會儲存問題或金鑰。設定僅保留在此分頁。</p><p id="api-status" aria-live="polite"></p></details></aside></div></section>
-<footer>Drug Interaction Intelligence <span>以證據連結知識，以理解支持研究。</span><button class="text-button" id="footer-sources">資料來源 ↗</button></footer></main></div>
-<dialog id="detail"><div class="dialog-top"><span class="eyebrow">KNOWLEDGE DETAIL</span><button id="close-detail" class="icon-button" aria-label="關閉詳細資訊">×</button></div><div id="detail-content"></div></dialog><div id="toast" role="status"></div><script type="module" src="./app.js"></script></body></html>
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101015" />
+    <meta
+      name="description"
+      content="Expression Lab：使用攝影機即時辨識臉部表情，探索微笑、驚訝等表情分數、趨勢與互動挑戰。影像不離開瀏覽器。"
+    />
+    <title>Expression Lab — 即時表情辨識 Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard"
+        ><span class="brand-icon">e<span>✳</span></span>
+        <div>expression<span>LAB / 表情實驗室</span></div></a
+      >
+      <div class="nav-title">YOUR PLAYGROUND</div>
+      <nav>
+        <a class="nav active" href="#dashboard"
+          ><span>◫</span>即時 Dashboard <small>01</small></a
+        ><a class="nav" href="#insights"
+          ><span>⌁</span>表情分析 <small>02</small></a
+        ><a class="nav" href="#challenge"
+          ><span>✧</span>表情挑戰 <small>03</small></a
+        >
+      </nav>
+      <div class="side-art">
+        <div class="orbit"></div>
+        <span>☺</span><i>✦</i>
+      </div>
+      <div class="side-copy">
+        A little face.<br />A lot of expression.
+        <p>讓每個表情，都有自己的形狀。</p>
+      </div>
+      <div class="local-note">
+        <span class="dot"></span> ON-DEVICE AI
+        <p>影像只在你的瀏覽器處理</p>
+      </div>
+      <button class="about-button" id="about">ⓘ 關於模型與隱私</button>
+      <div class="side-foot">MADE FOR CURIOSITY <span>v2.0</span></div>
+    </aside>
+    <div class="app">
+      <header>
+        <div>
+          <span class="muted">工作空間</span
+          ><span class="slash">/</span>表情實驗室
+        </div>
+        <div class="header-right">
+          <span class="local-badge"><span class="dot"></span> 本機 AI 辨識</span
+          ><span class="avatar">EL</span>
+        </div>
+      </header>
+      <main id="dashboard">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">YOUR FACE, IN REAL TIME</div>
+            <h1>
+              今天，給自己一個表情<span>。</span
+              ><span class="heading-star">✳</span>
+            </h1>
+            <p>打開鏡頭，把一瞬間的表情，變成看得見的數據。</p>
+          </div>
+          <button class="secondary" id="export" disabled>↓ 匯出 CSV</button>
+        </div>
+        <div id="status-banner" class="status-banner" role="status">
+          <span class="status-dot"></span
+          ><span id="status-text">準備好了嗎？啟動鏡頭，開始你的表情實驗。</span
+          ><span class="banner-tag" id="mode-tag">CAMERA OFF</span>
+        </div>
+        <section class="stats" aria-label="辨識指標">
+          <article class="stat">
+            <div class="stat-top">目前表情 <span>☺</span></div>
+            <div class="stat-value" id="current-expression">
+              尚未辨識 <span id="current-emoji">—</span>
+            </div>
+            <div class="stat-bottom" id="expression-subtitle">等待鏡頭啟動</div>
+          </article>
+          <article class="stat">
+            <div class="stat-top">最高表情分數 <span>◴</span></div>
+            <div class="stat-value">
+              <span id="confidence">—</span><small>%</small
+              ><span class="mini-bars"
+                ><i></i><i></i><i></i><i></i><i></i
+              ></span>
+            </div>
+            <div class="stat-bottom">模型分數，非正確率</div>
+          </article>
+          <article class="stat">
+            <div class="stat-top">有效樣本 <span>⊞</span></div>
+            <div class="stat-value">
+              <span id="sample-count">0</span><small>筆</small>
+            </div>
+            <div class="stat-bottom">每秒最多記錄一筆 · 最多 3,600 筆</div>
+          </article>
+          <article class="stat">
+            <div class="stat-top">本次體驗時間 <span>◷</span></div>
+            <div class="stat-value mono" id="duration">00:00</div>
+            <div class="stat-bottom">
+              <span class="dot gray" id="session-dot"></span
+              ><span id="session-state">尚未開始</span>
+            </div>
+          </article>
+        </section>
+        <div class="main-grid">
+          <section class="panel camera-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">LIVE CAMERA</span>
+                <h2>
+                  你的表情，即時上線<span class="live-pill" id="live-pill"
+                    >STANDBY</span
+                  >
+                </h2>
+              </div>
+              <button
+                class="icon-button"
+                id="fullscreen"
+                aria-label="放大攝影機畫面"
+              >
+                ⛶
+              </button>
+            </div>
+            <div class="camera-stage" id="camera-stage">
+              <video
+                id="video"
+                autoplay
+                muted
+                playsinline
+                aria-label="攝影機即時畫面"
+                hidden
+              ></video
+              ><canvas id="overlay" aria-label="人臉框線" hidden></canvas>
+              <div class="stage-grid"></div>
+              <div class="corner tl"></div>
+              <div class="corner tr"></div>
+              <div class="corner bl"></div>
+              <div class="corner br"></div>
+              <div class="stage-top">
+                <span id="stage-label">EXPRESSION LAB / VISION 01</span
+                ><span id="video-size">LOCAL ONLY</span>
+              </div>
+              <div class="camera-placeholder" id="placeholder">
+                <div class="face-illustration">
+                  <div class="face-eyes"><i></i><i></i></div>
+                  <div class="face-mouth"></div>
+                  <span class="face-spark">✦</span>
+                </div>
+                <h3 id="placeholder-title">嗨，準備好見面了嗎？</h3>
+                <p id="placeholder-copy">
+                  允許使用鏡頭，看看你現在是什麼表情。
+                </p>
+                <button class="start-button" id="start-camera">
+                  ◉ 啟動我的鏡頭 <span>↗</span></button
+                ><button class="demo-button" id="start-demo">
+                  還不想開鏡頭？先試玩示範 →
+                </button>
+              </div>
+              <div class="demo-face" id="demo-face" hidden>
+                <span id="demo-emoji">☺</span>
+                <p>模擬資料 · 未使用攝影機</p>
+              </div>
+              <div class="camera-label" id="camera-label" hidden>
+                <span class="dot"></span><span id="face-status">等待偵測</span>
+              </div>
+              <div class="stage-bottom">
+                <span id="stage-hint">不錄影 · 不上傳 · 不使用麥克風</span
+                ><span id="inference-time">BROWSER AI</span>
+              </div>
+            </div>
+            <div class="camera-controls">
+              <div>
+                <button class="control-button" id="stop" disabled>
+                  ■ 停止辨識</button
+                ><button class="control-button" id="restart" hidden>
+                  ◉ 啟動鏡頭</button
+                ><button class="control-button" id="mirror" aria-pressed="true">
+                  ⇄ 鏡像開啟
+                </button>
+              </div>
+              <button class="text-button" id="reset">↺ 清除數據</button>
+            </div>
+            <div class="camera-foot">
+              <span>◈ 影像保留在本機</span
+              ><span>請保持單人入鏡，並在光線充足處使用。</span>
+            </div>
+          </section>
+          <section class="panel scores-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">EXPRESSION SPECTRUM</span>
+                <h2>表情光譜</h2>
+              </div>
+              <span class="tiny-label">7 CLASSES</span>
+            </div>
+            <div class="spectrum-hero">
+              <span id="spectrum-emoji">◡</span>
+              <div>
+                <strong id="spectrum-title">你的表情，值得被看見。</strong>
+                <p id="spectrum-subtitle">開始辨識後，這裡會即時更新。</p>
+              </div>
+            </div>
+            <div id="score-bars" class="score-bars"></div>
+            <div class="spectrum-foot">
+              表情分類不等於真實情緒，也不是心理評估。
+            </div>
+          </section>
+        </div>
+        <div class="insights-grid" id="insights">
+          <section class="panel trend-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">THE SHAPE OF YOUR EXPRESSIONS</span>
+                <h2>每一秒，都有不同的樣子。</h2>
+              </div>
+              <span class="tiny-label">最近 60 秒</span>
+            </div>
+            <div class="chart-legend" id="chart-legend"></div>
+            <div
+              class="chart"
+              id="trend-chart"
+              role="img"
+              aria-label="表情分數趨勢圖：尚無資料"
+            ></div>
+            <div class="chart-footer">
+              <span id="chart-caption">啟動辨識後，趨勢會從這裡開始。</span
+              ><span>MODEL SCORE / %</span>
+            </div>
+          </section>
+          <section class="panel distribution-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">SESSION SNAPSHOT</span>
+                <h2>這次的表情比例</h2>
+              </div>
+            </div>
+            <div class="distribution">
+              <div id="donut" class="donut">
+                <div>
+                  <strong id="dominant-emoji">—</strong
+                  ><span id="dominant-label">等待數據</span>
+                </div>
+              </div>
+              <div id="distribution-list"></div>
+            </div>
+            <p class="small-note">
+              以有效樣本的最高分分類計數；低於門檻者記為「未確定」。
+            </p>
+          </section>
+        </div>
+        <section class="challenge-panel" id="challenge">
+          <div class="challenge-intro">
+            <span class="eyebrow">LESS ANALYSIS. MORE PLAY.</span>
+            <h2>來一場表情小挑戰<span>✧</span></h2>
+            <p>
+              跟著目標做表情，讓模型分數維持 2 秒。<br />誇張一點也沒關係，這裡是你的實驗室。
+            </p>
+            <div class="challenge-actions">
+              <button class="challenge-button" id="challenge-start">
+                抽一個表情 ↗</button
+              ><span id="challenge-wins">完成 0 次</span>
+            </div>
+          </div>
+          <div class="challenge-target">
+            <span id="target-emoji">✳</span>
+            <div>
+              <span class="tiny-label">YOUR NEXT EXPRESSION</span>
+              <h3 id="target-name">下一個表情，由你開始。</h3>
+              <p id="target-status">先啟動鏡頭，或進入示範模式。</p>
+              <progress
+                id="challenge-progress"
+                value="0"
+                max="2000"
+                aria-label="表情挑戰進度"
+              ></progress>
+            </div>
+          </div>
+          <span class="challenge-decoration">✳</span>
+        </section>
+        <section class="settings-row">
+          <div>
+            <label for="threshold"
+              >辨識顯示門檻 <output id="threshold-value">50%</output></label
+            ><input
+              type="range"
+              id="threshold"
+              min="30"
+              max="90"
+              step="5"
+              value="50"
+              aria-label="辨識顯示門檻"
+            />
+            <p>最高分低於門檻時顯示「未確定」。</p>
+          </div>
+          <div>
+            <span class="tiny-label">A NOTE ON EXPRESSION</span>
+            <p>
+              微笑不一定代表開心，皺眉也不一定代表生氣。<br />把它當成有趣的表情實驗，別替自己或他人下結論。
+            </p>
+          </div>
+        </section>
+        <footer>
+          <span>expression lab<span class="footer-star">✳</span></span>
+          <p>一點好奇心，一張會說話的臉。</p>
+          <button id="about-footer" class="text-button">
+            模型與隱私說明 ↗
+          </button>
+        </footer>
+      </main>
+    </div>
+    <dialog id="about-dialog">
+      <div class="dialog-heading">
+        <span class="eyebrow">BEHIND THE EXPRESSIONS</span
+        ><button id="close-about" class="icon-button" aria-label="關閉說明">
+          ×
+        </button>
+      </div>
+      <h2>關於這個表情實驗室</h2>
+      <h3>我們辨識什麼？</h3>
+      <p>
+        模型依影像將臉部分類為微笑、生氣、難過、驚訝、平靜、害怕或厭惡。這是表情外觀的模型分數，無法證實你正在感受什麼，也不能用於心理診斷、人格推測或重要決策。光線、角度、遮擋與模型偏差都可能影響結果。
+      </p>
+      <h3>影像會傳到哪裡？</h3>
+      <p>
+        影像在你的瀏覽器中處理。本站不錄影、不取用麥克風、不上傳影像、不使用分析追蹤，也不將資料存入瀏覽器儲存空間。分數只在本分頁記憶體中保留，重新整理會清除；CSV
+        只有在你點選匯出時才會下載。
+      </p>
+      <h3>如何關閉攝影機？</h3>
+      <p>
+        按下「停止辨識」即釋放攝影機。切換到其他分頁、關閉網頁或相機中斷時也會停止；返回後需自行啟動。請只在當事人知情同意下使用。
+      </p>
+      <h3>模型與資料來源</h3>
+      <p>
+        採用
+        <a
+          href="https://github.com/justadudewhohacks/face-api.js"
+          target="_blank"
+          rel="noopener noreferrer"
+          >face-api.js 0.22.2</a
+        >
+        的 Tiny Face Detector 與 Face Expression 模型。程式、權重及 MIT
+        授權檔隨網站提供，無需 API
+        金鑰。此套件較舊，裝置相容性與辨識品質需依實際環境測試。
+      </p>
+      <h3>示範模式</h3>
+      <p>
+        示範資料由程式模擬，與任何真實臉孔無關。切換攝影機與示範模式時會清除前次數據，匯出檔也會標明模式。有效樣本每秒最多一筆，保留最近
+        3,600 筆；趨勢圖僅顯示最近 60 秒。
+      </p>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script src="./vendor/face-api.min.js" defer></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
